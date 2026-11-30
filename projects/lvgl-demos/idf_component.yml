@@ -1,0 +1,3 @@
+dependencies:
+  korvo2_lvgl:
+    path: "${EH_PROJECT_DIR}/korvo2_lvgl"
