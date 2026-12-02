@@ -1,0 +1,26 @@
+menu "esp-who: yield2idle"
+    config MAX_TASK_LOOP_TIME
+        int "max task loop time in seconds"
+        default 1
+endmenu
+
+menu "esp-who: human_face_recognition"
+    config SPIFLASH_MOUNT_POINT
+        string "spiflash fatfs mount point"
+        default "/spiflash"
+
+    config SPIFLASH_MOUNT_PARTITION
+        string "spiflash fatfs mount partition"
+        default "storage"
+
+    choice DB_FILE_SYSTEM
+        prompt "database file system"
+        default DB_FATFS_FLASH
+        config DB_FATFS_FLASH
+            bool "fatfs_flash"
+        config DB_FATFS_SDCARD
+            bool "fatfs_sdcard"
+        config DB_SPIFFS
+            bool "spiffs"
+    endchoice
+endmenu

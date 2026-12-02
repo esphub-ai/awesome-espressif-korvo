@@ -1,0 +1,3 @@
+dependencies:
+  xiaozhi_korvo2:
+    path: "${EH_PROJECT_DIR}/xiaozhi_korvo2"
