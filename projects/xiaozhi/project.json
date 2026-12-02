@@ -1,5 +1,5 @@
 {
-  "id": "f7dda1a9-9dde-4400-b459-6f099cbbbc66",
+  "id": "a75642a4-3cf4-4cd9-aace-cf740ed79418",
   "name": "Xiaozhi AI Voice Assistant for Korvo-2",
   "description": "EspHub port of 78/xiaozhi-esp32 (commit 9f0dafb2) for Espressif ESP32-S3-Korvo-2. Voice-activated AI assistant for ESP32-S3-Korvo-2 v3.0 hardware with 320x240 ILI9341 LCD, dual-microphone ES7210/ES8311 audio codec, built-in WakeNet wake word assets, and camera support. Requires binding the device to a xiaozhi.me server account.",
   "boards": [
@@ -26,5 +26,6 @@
     {
       "file": "images/wifi-setup.png"
     }
-  ]
+  ],
+  "sync_metadata": false
 }

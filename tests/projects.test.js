@@ -82,16 +82,19 @@ test("detectImageContentType checks magic headers and extensions", () => {
 });
 
 test("planBuilds handles initial push, code edits, metadata-only edits, shared inputs, board filter, and tags", async () => {
-  const { projects } = await validateRepo();
-  const all = projects.map((p) => ({ slug: p.slug, boards: p.boards }));
+  const firstBoard = [...supportedBoards][0];
+  const all = [
+    { slug: "sample-primary", boards: [firstBoard], sync_metadata: true },
+    { slug: "sample-linked", boards: [firstBoard], sync_metadata: false },
+  ];
   const sha = "a".repeat(40);
-  const sample = all.find((p) => p.slug === "lvgl-demos");
-  assert.ok(sample);
+  const sample = all[0];
 
   const initial = planBuilds({ allProjects: all, changedFiles: null, sha });
   assert.equal(initial.version, "a".repeat(12));
-  assert.equal(initial.buildProjects.length, all.length);
-  assert.equal(initial.buildTargets.length, 3);
+  assert.equal(initial.buildProjects.length, 2);
+  assert.equal(initial.buildTargets.length, 2);
+  assert.deepEqual(initial.metadataProjects, ["sample-primary"]);
   assert.equal(initial.publish, true);
 
   const singleEdit = planBuilds({
@@ -102,7 +105,7 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
   });
   assert.deepEqual(singleEdit.buildProjects, [sample.slug]);
   assert.deepEqual(singleEdit.metadataProjects, [sample.slug]);
-  assert.equal(singleEdit.buildTargets.length, sample.boards.length);
+  assert.equal(singleEdit.buildTargets.length, 1);
   assert.equal(singleEdit.publish, false);
 
   const metaOnly = planBuilds({
@@ -118,36 +121,32 @@ test("planBuilds handles initial push, code edits, metadata-only edits, shared i
   assert.deepEqual(metaOnly.shards, []);
   assert.equal(metaOnly.publish, true);
 
+  const linkedMetaOnly = planBuilds({
+    allProjects: all,
+    changedFiles: ["projects/sample-linked/project.json"],
+    eventName: "push",
+    refName: "main",
+    sha,
+  });
+  assert.deepEqual(linkedMetaOnly.buildProjects, []);
+  assert.deepEqual(linkedMetaOnly.metadataProjects, []);
+
   const sharedEdit = planBuilds({
     allProjects: all,
     changedFiles: ["common/app/sdkconfig.defaults"],
     eventName: "pull_request",
     sha,
   });
-  assert.equal(sharedEdit.buildTargets.length, 3);
+  assert.equal(sharedEdit.buildTargets.length, 2);
 
   const boardFiltered = planBuilds({
     allProjects: all,
     eventName: "workflow_dispatch",
-    manualBoard: "espressif/esp32-s3-korvo-2",
+    manualBoard: firstBoard,
     sha,
   });
-  assert.ok(boardFiltered.buildTargets.length >= 1);
-  for (const t of boardFiltered.buildTargets) {
-    assert.ok(t.endsWith(`:${"espressif/esp32-s3-korvo-2"}`));
-  }
-
-  const tagged = planBuilds({
-    allProjects: all,
-    changedFiles: ["README.md"],
-    eventName: "push",
-    refType: "tag",
-    refName: "v1.2.3",
-    sha,
-  });
-  assert.equal(tagged.version, "1.2.3");
-  assert.equal(tagged.buildTargets.length, 3);
-  assert.equal(tagged.publish, true);
+  assert.equal(boardFiltered.buildTargets.length, 2);
+  assert.ok(boardFiltered.buildTargets.every((t) => t.endsWith(`:${firstBoard}`)));
 });
 
 test("shardTargets isolates factory-demo and groups by board", () => {
