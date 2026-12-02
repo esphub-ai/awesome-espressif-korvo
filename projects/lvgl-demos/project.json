@@ -1,7 +1,7 @@
 {
   "id": "f80fdbf8-0a2f-40f0-91e9-4948db9cebd4",
   "name": "ESP32-S3-Korvo-2 LVGL Demo",
-  "description": "Run the official Espressif ESP-BSP LVGL music player demo on the ESP32-S3-Korvo-2 multimedia kit with EspHub OTA support.",
+  "description": "EspHub port of espressif/esp-bsp (commit f41dbaa4) for Espressif ESP32-S3-Korvo-2. Run the official Espressif ESP-BSP LVGL music player demo on the ESP32-S3-Korvo-2 multimedia kit with EspHub OTA support.",
   "boards": [
     "espressif/esp32-s3-korvo-2"
   ],
