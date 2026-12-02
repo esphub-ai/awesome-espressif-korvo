@@ -10,7 +10,9 @@ EspHub projects and firmware examples for Espressif Korvo audio kit series.
 
 | Slug | Name | Boards |
 | --- | --- | --- |
+| `korvo-2-human-face-recognition` | ESP32-S3-Korvo-2 Human Face Recognition | `espressif/esp32-s3-korvo-2` |
 | `lvgl-demos` | ESP32-S3-Korvo-2 LVGL Demo | `espressif/esp32-s3-korvo-2` |
+| `xiaozhi` | Xiaozhi AI Voice Assistant for Korvo-2 | `espressif/esp32-s3-korvo-2` |
 
 ## Return to EspHub Bootloader
 

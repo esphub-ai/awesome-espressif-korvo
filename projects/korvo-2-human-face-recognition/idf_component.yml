@@ -1,0 +1,3 @@
+dependencies:
+  who_face_rec:
+    path: "${EH_PROJECT_DIR}/who_face_rec"
