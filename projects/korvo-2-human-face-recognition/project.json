@@ -1,5 +1,5 @@
 {
-  "id": "00000000-0000-4000-8000-000000000202",
+  "id": "ee989c66-2979-4d62-8733-8c982562a1c3",
   "name": "ESP32-S3-Korvo-2 Human Face Recognition",
   "description": "EspHub port of espressif/esp-who (commit b39e2fe5) for Espressif ESP32-S3-Korvo-2. Runs real-time human face detection (human_face_detect_msrmnp_s8_v1) and face recognition (human_face_feat_mfn_s8_v1) on the 320x240 LCD with on-board button controls (PLAY/VOL+/VOL-) and flash FATFS face database. Requires installing the Korvo-2 DVP camera module.",
   "boards": [
@@ -16,6 +16,12 @@
     {
       "file": "images/cover.png",
       "is_cover": true
+    },
+    {
+      "file": "images/enroll.png"
+    },
+    {
+      "file": "images/deleted.png"
     }
   ]
 }
